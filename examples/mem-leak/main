@@ -1,0 +1,5 @@
+# WARN: exponential growth!
+# AKA "zip bomb"
+a=aa
+_=a
+# malloc certified

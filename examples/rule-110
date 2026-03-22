@@ -1,0 +1,35 @@
+# input should match regex `_\|? [ █]+ `
+# example of how to run using Bash:
+# cargo r -- examples/rule-110 <(echo '_>  █  ██ ████ █ █  █  ') \
+# 	| grep -Fv '>' \
+# 	| cut -b2- \
+# 	| $PAGER
+
+# gradually compute 1 generation
+
+# delta means "interpret left as toggled"
+>| ██= >| █
+>| █ = >█ 
+>|  █= >|██
+>|   = >  
+>|███=█>██
+>|██ =█>█ 
+>|█ █=█>|██
+>|█  =█>  
+
+# carry delta
+>███=█>| █
+>██ =█>█ 
+>█ █=█>|██
+>█  =█>  
+> ██= >██
+> █ = >█ 
+>  █= >|██
+>   = >  
+
+# rm cursor if ambiguous match 
+>|=
+>=
+
+# spawn cursor from marker
+_=_>

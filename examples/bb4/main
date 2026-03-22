@@ -1,0 +1,19 @@
+# 4-state Busy Beaver champion.
+# cursor tracks state.
+# read-write convention: cursor points left.
+
+0A0=10B
+0A1=11B
+1A=B1
+
+0B=A1
+1B=C0
+
+0C0=10H
+0C1=11H
+1C=D1
+
+0D0=10D
+0D1=11D
+1D0=00A
+1D1=01A
