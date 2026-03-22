@@ -1,0 +1,15 @@
+# check if unary numeral is multiple of 2
+# input must be circumfixed by "_"
+
+__=y
+_1_=n
+_11_=y
+
+# fast cleanup
+|11<=<
+_11<=
+
+|1_=<n
+|111=|11|1
+|11_=<y
+_111=_11|1
