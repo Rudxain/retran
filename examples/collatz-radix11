@@ -1,0 +1,45 @@
+# Copyright (C) 2026  Ricardo Fernández Serrata ("Rudxain")
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+# input must match regex `[01]+/,`
+
+# delete trailing zero (÷2)
+0/=/
+
+# enter copy mode, to prepare for ×3
+1/=1c
+
+# begin copy to the right.
+0c=0q>_
+1c=1q>|
+# "q" means "queued" to me;
+# I could re-use the "c",
+# but then I'd have to move some rules.
+
+# continue moving
+>_0=0>_
+>_1=1>_
+>|0=0>|
+>|1=1>|
+>_,=,>_
+>|,=,>|
+
+# end of 2nd operand
+>_=<0
+>|=<1
+
+0<=<0
+1<=<1
+,<=<,
