@@ -1,15 +1,23 @@
 # check if unary numeral is multiple of 2
-# input must be circumfixed by "_"
+# input must start with ">"
 
-__=y
-_1_=n
-_11_=y
+# speed
+y>1111=y>
+n>1111=n>
+y>111=n>
+n>111=y>
+y>11=y>
+n>11=n>
 
-# fast cleanup
-|11<=<
-_11<=
+# core
+y>1=n>
+n>1=y>
 
-|1_=<n
-|111=|11|1
-|11_=<y
-_111=_11|1
+# halt
+y>=y
+n>=n
+
+# 1
+>1=n>
+# 0 (halt)
+>=y
