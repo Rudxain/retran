@@ -1,31 +1,30 @@
-# input should match regex:
-# >\|?[01]+
+# input should match regex `_\|? [ @]+ `
 
 # gradually compute 1 generation
 
-# delta means left-bit must be interpreted as toggled
-||011=0||01
-||010=0|10
-||001=0||11
-||000=0|00
-||111=1|11
-||110=1|10
-||101=1||11
-||100=1|00
+# delta means "interpret left as toggled"
+>| @@= >| @
+>| @ = >@ 
+>|  @= >|@@
+>|   = >  
+>|@@@=@>@@
+>|@@ =@>@ 
+>|@ @=@>|@@
+>|@  =@>  
 
-# carry a delta, for next step
-|111=1||01
-|110=1|10
-|101=1||11
-|100=1|00
-|011=0|11
-|010=0|10
-|001=0||11
-|000=0|00
+# carry delta
+>@@@=@>| @
+>@@ =@>@ 
+>@ @=@>|@@
+>@  =@>  
+> @@= >@@
+> @ = >@ 
+>  @= >|@@
+>   = >  
 
-# remove cursor if match is ambiguous
-||=
-|=
+# rm cursor if ambiguous match 
+>|=
+>=
 
-# spawn new cursor from marker
->=>|
+# spawn cursor from marker
+_=_>
