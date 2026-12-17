@@ -36,6 +36,29 @@ In 2026, I was working on allowing the program to specify which replacements to 
 
 I'm considering to add a special "once-rule" which can only apply on program start. This solves the problem of non-halting programs that set a "default tape", which would allow making [quines](https://en.wikipedia.org/wiki/Quine_(computing)) without placeholder inputs
 
+## Research
+Since [Rule 110](examples/rule-110) and [BB4](examples/bb4/main) are both implemented, it's proven that:
+- retran is Turing-{Complete,Equivalent}
+- there's an [injection](https://en.wikipedia.org/wiki/Injective_function) from Turing-Machine computational-steps to retran replacements!
+
+In fact, I've realized that most (every?) retran program is just a radix-`B` TM in a trenchcoat! where `B` is the number of unique _tokens_ in all patterns minus the non-tape tokens (head and state-trackers). In this context, I define "token" as "a minimal substring that is used as a symbol", i.e. tokens are "atoms"/units of data.
+
+For instance, in the BB4 example, there are 6 tokens:
+- The state-tracking heads/cursors (4)
+- "0" and "1" (2)
+
+"H" _looks_ like a token (and it would be!), but because no patterns reference it, it doesn't count.
+
+There are 2 kinds of tokens:
+- those that can be recognized by [static analysis](https://en.wikipedia.org/wiki/Static_program_analysis)
+- those that need runtime info to [determine reachability](https://en.wikipedia.org/wiki/Reachability_problem)
+
+In general, the count of reachable tokens is uncomputable, because the reachability of patterns is [undecidable](https://en.wikipedia.org/wiki/Undecidable_problem).
+
+A token, by definition, is the smallest substring used for computation, so at runtime a static-token can only shrink (by breaking into sub-tokens) or stay intact. However, technically, a retran program can _concatenate multiple tokens and treat them as 1_, which I call "composite tokens". I'm unsure if it's fair to dismiss composite-tokens as "just smaller tokens pretending to be 1", as it might be meaningful to consider composites as unique tokens on their own.
+
+A "pseudo-token" can only be found to break at runtime, i.e. static-analysis fails to break it into sub-tokens.
+
 ## See also
 - [Slashalash](https://esolangs.org/wiki////)
 - [Replace](https://esolangs.org/wiki/Replace)
