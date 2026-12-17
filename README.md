@@ -35,6 +35,31 @@ I've considered to add a special _"once-rule"_ which can only apply on program s
 
 As a bonus this preserves the "char-encoding neutrality" of retran: if "" matched between every "char", this would require choosing one of UTF-8 or ASCII definitions; but if "" only matches "", then it's ambiguous if "char" is always 1B or a chain of bytes.
 
+## Research
+If a rule "B" contains the same search-str as a previous rule "A", then "B" is non-applicable (effectively unreachable). This is _rule shadowing_, similar to [var shadowing](https://en.wikipedia.org/wiki/Variable_shadowing). I haven't implemented warnings for this, but it seems helpful for finding bugs.
+
+Since [Rule 110](examples/rule-110) and [BB4](examples/bb4) are both implemented, [it's proven](https://en.wikipedia.org/w/index.php?title=Semi-Thue_system&oldid=1378037170#Undecidability_of_the_word_problem) that:
+- retran is [Turing-{Complete,Equivalent}](https://en.wikipedia.org/wiki/Turing_completeness)
+- there's an [injection](https://en.wikipedia.org/wiki/Injective_function) from Turing-Machine computational-steps to retran replacements!
+
+In fact, I've realized that each retran program with "cursors" is just a radix-`B` TM in a trenchcoat! where `B` is the number of unique _tokens_ in all search-strs minus the non-tape tokens (head or state-trackers). In this context, I define "token" as "a minimal substring that is used as a symbol", i.e. tokens are "atoms"/units of data.
+
+For instance, in the BB4 example, there are 6 tokens:
+- state-tracking heads/cursors (4)
+- "0" and "1" (2)
+
+"H" _looks_ like a token (and it would be!), but because no search-strs reference it, it doesn't count.
+
+There are 2 kinds of tokens:
+- those that can be recognized by [static analysis](https://en.wikipedia.org/wiki/Static_program_analysis)
+- those that need runtime info to [determine reachability](https://en.wikipedia.org/wiki/Reachability_problem)
+
+In general, the count of reachable tokens is uncomputable, because reachability *and* applicativity of rules is [undecidable](https://en.wikipedia.org/wiki/Undecidable_problem).
+
+A token, by definition, is the smallest substring used for computation, so at runtime a static-token can only shrink (by breaking into sub-tokens) or stay intact. However, technically, a retran program can _concatenate multiple tokens and treat them as 1_, which I call "composite tokens". I'm unsure if it's fair to dismiss composite-tokens as "just smaller tokens pretending to be 1", as it might be meaningful to consider composites as unique tokens on their own.
+
+A "pseudo-token" can only be found to break at runtime, i.e. static-analysis fails to break it into sub-tokens.
+
 ## See also
 - [Slashalash](https://esolangs.org/wiki////)
 - [Replace](https://esolangs.org/wiki/Replace)
