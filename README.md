@@ -38,3 +38,6 @@ I'm considering to add a special "once-rule" which can only apply on program sta
 ## See also
 - [Slashalash](https://esolangs.org/wiki////)
 - [Replace](https://esolangs.org/wiki/Replace)
+
+## LICENSE
+[File at root](LICENSE) applies to whole repo (as usual), except [the Collatz example](./examples/collatz-radix11) which is licensed under `GPL-3.0-or-later`

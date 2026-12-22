@@ -1,0 +1,86 @@
+# Copyright (C) 2026  Ricardo Fernández Serrata ("Rudxain")
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+# input must match regex `^[01]+/,$`
+
+# delete trailing zero (÷2)
+0/=/
+
+# enter copy mode to prepare for `x*=3; x++`,
+# do `x*=2; x++` so we only need `x+=(x//2)`
+1/=1<cp1
+
+# begin copy to the right
+0<cp=cp0>_
+1<cp=cp1>|
+
+# all copied, begin add
+<cp=add>
+# find delimiter;
+# IDK if adding MSB instead of LSB is correct;
+# either way, both impls seem just as fast,
+# so just follow known-good algorithm
+add>0=0add>
+add>1=1add>
+add>,=add,>
+>0=0>
+>1=1>
+0_<=_<0
+1_<=_<1
+,_<=_<,
+0add_<=add0>
+1add_<=add1>
+0|<=|<0
+1|<=|<1
+,|<=|<,
+add|<=+<add
+0+<=1>
+1+<=+<0
++<=1>
+0>add=add0>
+1>add=add1>
+>add=>/
+>/,=/,
+
+# implicit `cp` mode
+>_0=0>_
+>_1=1>_
+>|0=0>|
+>|1=1>|
+>_,=,<0
+>|,=,<1
+
+0-<=-<0
+1-<=-<1
+add-<=>-
+>-0=0>-
+>-1=1>-
+>-,=/,
+
+# implicit `add` mode
+0>,=0,>
+1>,=1,>
+0>=_<
+1>=|<
+# no more
+,>=-<,
+
+# find return-mark for `cp`
+0<=<0
+1<=<1
+,<=<,
+
+# subroutine returned
+cp<=<cp
