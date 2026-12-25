@@ -61,6 +61,3 @@ A "pseudo-token" can only be found to break at runtime, i.e. static-analysis fai
 ## See also
 - [Slashalash](https://esolangs.org/wiki////)
 - [Replace](https://esolangs.org/wiki/Replace)
-
-## LICENSE
-[File at root](LICENSE) applies to whole repo (as usual), except [the Collatz example](./examples/collatz-radix11) which is licensed under `GPL-3.0-or-later`
