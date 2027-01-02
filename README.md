@@ -29,8 +29,6 @@ In 2024-2025, I had the idea of retran but with extra parameters:
 
 This impl is deterministic and non-sticky. If you want non-determinism, see [Thue](https://esolangs.org/wiki/Thue)
 
-In 2026, I was working on allowing the program to specify which replacements to print, and which occurrences to replace (per-rule basis). `<` to replace-first, `>` to replace-last, `@` to replace-all, `.` (like brainfuck) prefix to print. I abandoned the idea because I want to keep the lang and impl simple. However, I'm considering to bring this back, but on a per-program basis.
-
 I've considered to add a special _"once-rule"_ which can only apply on program start. This would've solved the problem of non-halting programs that set a "default tape" (when "" matched between every byte), which would allow making [quines](https://en.wikipedia.org/wiki/Quine_(computing)) without external inputs. Later I realized I only had to define ""-search as "match empty mem only", which not only makes _once-rule_ obsolete it also makes init-mem (special line that sets default mem) [DOA](https://en.wiktionary.org/wiki/dead_on_arrival)!
 
 As a bonus this preserves the "char-encoding neutrality" of retran: if "" matched between every "char", this would require choosing one of UTF-8 or ASCII definitions; but if "" only matches "", then it's ambiguous if "char" is always 1B or a chain of bytes.

@@ -17,17 +17,30 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 	} else {
 		return Err("missing path to program code".into());
 	})?;
+	let mut rm = ReplaceMode::default();
+	let mut delim: &[u8] = b"=";
+	let mut may_head = true;
 	let mut rules = vec![];
-	// TO-DO: handle \n \#
 	for line in code.split(|&c| c == b'\n') {
 		let l = line.trim_ascii_start();
 		// comments
 		if l.is_empty() || l.starts_with(b"#") {
 			continue;
 		}
-		match line.split_once(|&c| c == b'=') {
+		if may_head {
+			may_head = false;
+			if let Ok(r) = (*line.first().unwrap_or_else(|| unreachable!())).try_into() {
+				rm = r;
+				match line.get(1..) {
+					Some(d) => delim = d,
+					_ => return Err("empty delimiter in header".into()),
+				}
+				continue;
+			}
+		}
+		match split_once(line, delim) {
 			Some(rule) => rules.push(rule),
-			_ => return Err("missing `=`".into()),
+			_ => return Err("rule has no delimiter".into()),
 		}
 	}
 	let rules = rules.into_boxed_slice();
@@ -36,6 +49,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 	}
 
 	let mut m = Machine::new(
+		rm,
 		&rules,
 		match argv.next() {
 			Some(a) => fs::read(a)?,
